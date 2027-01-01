@@ -1,3 +1,67 @@
+# Scroll wheel for keyboards
+
+Parametric mouse-style scroll wheel for custom keyboards, by Ciaanh. This is a fork of
+[THQWGD001 by Taro Hayashi](https://github.com/Taro-Hayashi/THQWGD001), whose original files and
+documentation are kept below. It adds wider wheels with a smaller diameter and is not tied to one keyboard.
+
+> **Prototype:** the parts of this fork have not been printed or tested yet.
+
+![Widths 6, 8, 10 and 12 mm, with O-rings (back) and ribs (front)](img/scroll_wheel_variants.jpg)
+
+## Choose a wheel
+
+Diameter 16 mm (18 mm on the original). Both wheel styles fit the same housing.
+
+| Rim width | Module length | O-rings | Footprint |
+| --- | --- | --- | --- |
+| 6 mm | 19.4 mm | 2 | Original `THQWGD001C` |
+| 8 mm | 21.4 mm | 2 | `ScrollWheel_W8_4pin_1` or `_2` |
+| 10 mm | 23.4 mm | 3 | `ScrollWheel_W10_4pin_1` or `_2` |
+| 12 mm | 25.4 mm | 4 | `ScrollWheel_W12_4pin_1` or `_2` |
+
+- **Module length** is measured along the axle, switch leads included. Allow 16 mm across the axle.
+- **Direction:** rotate the footprint by 90 degrees to scroll front to back or left to right.
+- **Footprint `_1` or `_2`:** encoder pins on the wheel side or on the outer side, as on the original.
+- **O-rings:** 13 x 1.5 mm. Choose `wheel_ribbed` to do without them.
+
+## Files
+
+- `step/ScrollWheel/common/`: base, cover and spacer, the same for every width.
+- `step/ScrollWheel/W<width>_D16/`: axle and both wheels.
+- `KiCad/footprints/ScrollWheel.pretty/`: footprints. Use them with the original `THQWGD001_with_Click` symbol.
+- `KiCad/3dmodels/ScrollWheel.3dshapes/`: 3D models. Set the KiCad path `SCROLL_WHEEL_DIR` to this repository.
+- `parametric/`: the script that generates all of the above.
+
+The encoder, switch, screws and [assembly guide](assemble_c.md) are those of the original.
+
+## Make another size
+
+```
+pip install -r parametric/requirements.txt
+python parametric/scroll_wheel.py --width 14 --diameter 18 --kicad
+```
+
+Widths from 6 to 20 mm and diameters from 16 to 20 mm are accepted. The O-ring inner diameter is the wheel
+diameter minus 3 mm. The script stops with an error if the wheel collides with its housing.
+
+## Changes from the original
+
+- Wheel redrawn: 16 mm diameter, several widths, O-ring grooves or ribs.
+- Base and cover thinned above the axle, so that the smaller wheel still stands out by 2 mm.
+- Axle lengthened; base, spacer, switch and screw holes moved accordingly.
+
+## Next
+
+- Steel axle instead of the printed one, which is thin and has to be filed.
+- Other encoder heights than 11 mm.
+
+## Licence
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the original. Credit both
+[Taro Hayashi](https://github.com/Taro-Hayashi/THQWGD001) and Ciaanh when you reuse this fork.
+
+---
+
 # 1U Wheel Encoder THQWGD001 with Tatctile Button
 ([日本語（note）](https://note.com/taro_hayashi/n/nf608af2136d1))
 

@@ -46,13 +46,13 @@ diameter minus 3 mm. The script stops with an error if the wheel collides with i
 
 ## Changes from the original
 
-- Wheel redrawn: 16 mm diameter, several widths, O-ring grooves or ribs.
+- Wheel redrawn: 16 mm diameter, several widths, O-ring grooves or ribs. The bore is the original one.
 - Base and cover thinned above the axle, so that the smaller wheel still stands out by 2 mm.
-- Axle lengthened; base, spacer, switch and screw holes moved accordingly.
+- Axle lengthened for the wide wheels, with the same sections and the same tip as the original
+  (the 6 mm wheel uses the original axle unchanged); base, spacer, switch and screw holes moved accordingly.
 
 ## Next
 
-- Steel axle instead of the printed one, which is thin and has to be filed.
 - Other encoder heights than 11 mm.
 
 ## Licence

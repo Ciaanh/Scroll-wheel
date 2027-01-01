@@ -94,9 +94,13 @@ def wheel(width, diameter, oring):
     for y in (rim_y1, y0 + recess):
         body = body.cut(plane(y).circle(r - 2.6).extrude(recess))
     body = body.union(plane(y1).circle(3.4).extrude(hub))
-    # Same keyed bore as the original spacer, so the original axle section fits.
-    bore = max(section(load("spacer"), -6), key=lambda f: f.Area()).innerWires()[0]
-    body = body.cut(cq.Workplane("XY").add(cq.Solid.extrudeLinear(move(bore, y=y1 + 7), [], V(0, -hub - 2, 0))))
+    # Same keyed bore as the original wheel, turned to face the three ribs of the axle.
+    source = load("wheel_curve")
+    wires = [w for f in section(source, 0) for w in f.innerWires()]
+    bore = min((w for w in wires if abs(w.Center().x) < 1 and abs(w.Center().z - AXLE_Z) < 1),
+               key=lambda w: w.BoundingBox().xlen)
+    bore = bore.rotate(V(0, 0, AXLE_Z), V(0, 1, AXLE_Z), 90)
+    body = body.cut(cq.Workplane("XY").add(cq.Solid.extrudeLinear(move(bore, y=y1 + 1), [], V(0, -hub - 2, 0))))
 
     middle = (y0 + rim_y1) / 2
     if oring:
